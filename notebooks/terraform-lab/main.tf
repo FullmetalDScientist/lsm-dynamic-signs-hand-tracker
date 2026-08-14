@@ -9,22 +9,10 @@ resource "azurerm_resource_group" "resource_group" {
   }
 }
 
-resource "azurerm_storage_account" "storage_account" {
-  name                     = "chrisstorage2026mx"
-  resource_group_name      = azurerm_resource_group.resource_group.name
-  location                 = azurerm_resource_group.resource_group.location
+module "storage" {
+  source = "./modules/storage"
 
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-
-  tags = {
-    environment = "lab"
-    owner       = "Christopher"
-  }
-}
-
-resource "azurerm_storage_container" "container" {
-  name                 = "myfiles"
-  storage_account_id   = azurerm_storage_account.storage_account.id
-  container_access_type = "private"
+  storage_name       = "chrisstorage2026mx"
+  resource_group_name = azurerm_resource_group.resource_group.name
+  location            = azurerm_resource_group.resource_group.location
 }
