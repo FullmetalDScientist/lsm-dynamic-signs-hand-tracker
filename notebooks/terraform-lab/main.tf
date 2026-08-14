@@ -16,3 +16,10 @@ module "storage" {
   resource_group_name = azurerm_resource_group.resource_group.name
   location            = azurerm_resource_group.resource_group.location
 }
+
+module "container" {
+  source = "./modules/container"
+
+  container_name    = "myfiles"
+  storage_account_id = module.storage.storage_account_id
+}
