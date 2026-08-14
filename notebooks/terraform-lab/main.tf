@@ -1,26 +1,30 @@
-terraform {
-  required_providers {
-    azurerm = {
-      source  = "hashicorp/azurerm"
-      version = "~> 4.0"
-    }
+resource "azurerm_resource_group" "resource_group" {
+  name     = "rg-terraform-learning"
+  location = "Mexico Central"
+
+  tags = {
+    environment = "lab"
+    owner       = "Christopher"
+    purpose     = "terraform-learning"
   }
 }
 
-provider "azurerm" {
-  features {}
-}
-
-resource "azurerm_resource_group" "lab" {
-  name     = "rg-chris-first-terraform"
-  location = "eastus"
-}
-
-resource "azurerm_storage_account" "lab" {
-  name                     = "chrisstorage2026abc"
-  resource_group_name      = azurerm_resource_group.lab.name
-  location                 = azurerm_resource_group.lab.location
+resource "azurerm_storage_account" "storage_account" {
+  name                     = "chrisstorage2026mx"
+  resource_group_name      = azurerm_resource_group.resource_group.name
+  location                 = azurerm_resource_group.resource_group.location
 
   account_tier             = "Standard"
   account_replication_type = "LRS"
+
+  tags = {
+    environment = "lab"
+    owner       = "Christopher"
+  }
+}
+
+resource "azurerm_storage_container" "container" {
+  name                 = "myfiles"
+  storage_account_id   = azurerm_storage_account.storage_account.id
+  container_access_type = "private"
 }
